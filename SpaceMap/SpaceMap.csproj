@@ -12,6 +12,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <Version>1.0.0</Version>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <Product>SpaceMap 硬盘空间探查器</Product>
     <AssemblyTitle>SpaceMap 硬盘空间探查器</AssemblyTitle>
     <Description>用图块面积表示文件占用空间的磁盘空间分析工具</Description>

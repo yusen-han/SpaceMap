@@ -1,5 +1,7 @@
 # SpaceMap · 硬盘空间探查器
 
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+
 SpaceMap 是一个用 **C# / WPF** 编写的 Windows 磁盘空间分析工具：扫描磁盘或文件夹后，用嵌套矩形树图（Squarified Treemap）展示每个文件、文件夹占用的空间——**图块的面积与文件大小成正比**，一眼就能看出空间被谁“吃”掉了。
 
 ![界面截图](docs/screenshot.png)
@@ -85,3 +87,7 @@ dotnet run --project SpaceMap.Tests
 - 不含文件系统元数据开销，实际占用为按簇对齐的估算值。
 - 树图中最多嵌套 14 层文件夹，更深的层级请双击放大查看。
 - 搜索仅匹配文件 / 文件夹名称（不区分大小写），不搜索文件内容。
+
+## 许可证
+
+本项目基于 [Apache License 2.0](LICENSE) 开源，Copyright 2026 yusen-han。
