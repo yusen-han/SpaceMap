@@ -29,18 +29,34 @@ SpaceMap 是一个用 **C# / WPF** 编写的 Windows 磁盘空间分析工具：
 
 ## 运行
 
+### 直接下载（推荐）
+
+前往 [Releases](https://github.com/yusen-han/SpaceMap/releases/latest) 下载单文件版 `SpaceMap-v1.0.0-win-x64.exe`（约 62 MB，自包含 .NET 运行时，无需另装环境）：
+
+```powershell
+# 双击运行，或带参数启动时直接扫描指定文件夹
+.\SpaceMap-v1.0.0-win-x64.exe "D:\Downloads"
+```
+
+> 单文件版首次启动会把运行所需文件解压到 `%TEMP%\.net\SpaceMap`，需要几秒钟；之后启动会复用已解压的缓存。
+
+### 从源码运行 / 发布
+
 环境要求：Windows 10 / 11 x64，.NET 11 SDK（或 .NET 11 Desktop Runtime）。
 
 ```powershell
 # 从源码运行
 dotnet run --project SpaceMap -c Release
 
-# 生成发布目录后直接运行
+# 发布依赖框架的目录版
 dotnet publish SpaceMap -c Release -o publish
-.\publish\SpaceMap.exe
-
-# 启动时直接扫描指定文件夹
 .\publish\SpaceMap.exe "D:\Downloads"
+
+# 发布自包含单文件 exe（WPF 需要 IncludeAllContentForSelfExtract 以正确加载混合模式程序集）
+dotnet publish SpaceMap/SpaceMap.csproj -c Release -r win-x64 --self-contained true `
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+  -p:IncludeAllContentForSelfExtract=true -p:EnableCompressionInSingleFile=true `
+  -p:DebugType=none -p:DebugSymbols=false -o publish-single/win-x64
 ```
 
 也可以在 Visual Studio 中打开 `SpaceMap.sln` 后直接启动 `SpaceMap` 项目。
@@ -83,7 +99,7 @@ dotnet run --project SpaceMap.Tests
 
 ## 已知限制
 
-- 仅支持 Windows；默认发布为依赖框架的版本，需要 .NET 11 运行时（可自行添加 `--self-contained` 发布自包含版本）。
+- 仅支持 Windows x64；Releases 中的单文件版已自包含 .NET 运行时，`publish/` 目录版与源码运行需要 .NET 11 运行时。
 - 不含文件系统元数据开销，实际占用为按簇对齐的估算值。
 - 树图中最多嵌套 14 层文件夹，更深的层级请双击放大查看。
 - 搜索仅匹配文件 / 文件夹名称（不区分大小写），不搜索文件内容。
